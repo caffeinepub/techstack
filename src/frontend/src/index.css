@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Sky-blue primary palette */
+    --background: 0.97 0.006 220;
+    --foreground: 0.15 0.02 240;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 240;
+    --primary: 0.64 0.2 220;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.93 0.01 220;
+    --secondary-foreground: 0.25 0.02 240;
+    --muted: 0.93 0.01 220;
+    --muted-foreground: 0.52 0.01 240;
+    --accent: 0.91 0.03 220;
+    --accent-foreground: 0.25 0.02 240;
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.88 0.01 220;
+    --input: 0.88 0.01 220;
+    --ring: 0.64 0.2 220;
+    --chart-1: 0.64 0.2 220;
+    --chart-2: 0.62 0.19 160;
+    --chart-3: 0.72 0.18 55;
+    --chart-4: 0.6 0.2 310;
+    --chart-5: 0.58 0.22 27;
+    --sidebar: 0.14 0.03 225;
+    --sidebar-foreground: 0.92 0.01 220;
+    --sidebar-primary: 0.64 0.2 220;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.22 0.04 225;
+    --sidebar-accent-foreground: 0.92 0.01 220;
+    --sidebar-border: 0.25 0.03 225;
+    --sidebar-ring: 0.64 0.2 220;
+    /* Column background */
+    --column-bg: 0.94 0.008 220;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "BricolageGrotesque", sans-serif;
+  }
+}
+
+/* Kanban drag helpers */
+.drag-over-column {
+  @apply ring-2 ring-primary/50;
+}
+
+.dragging-card {
+  opacity: 0.5;
+}
+
+/* Scrollbar styling for kanban */
+.kanban-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.kanban-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 4px;
+}
